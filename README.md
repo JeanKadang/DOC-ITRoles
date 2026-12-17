@@ -8,7 +8,7 @@ Repository: [github.com/JeanKadang/DOC-ITRoles](https://github.com/JeanKadang/DO
 
 ## Why this exists
 
-Most role catalogues live as static documents — a Confluence page or a slide deck, written once and never re-checked. This one is held to the same discipline as the software that serves it: every certification recommendation is checked against an issuer-controlled source before it's marked verified ([`docs/CREDENTIAL_REGISTRY.md`](docs/CREDENTIAL_REGISTRY.md)), every durable structural decision is recorded with its reasoning rather than just its outcome ([`docs/adr/`](docs/adr/README.md)), and the catalogue's own structure is validated and tested (374 automated tests, `npm run validate`) rather than trusted on sight. The result is content you can audit, not just read — you can tell what's been verified, by whom, and as of when, instead of taking a role definition on faith.
+Most role catalogues live as static documents — a Confluence page or a slide deck, written once and never re-checked. This one is held to the same discipline as the software that serves it: every certification recommendation is checked against an issuer-controlled source before it's marked verified ([`docs/CREDENTIAL_REGISTRY.md`](docs/CREDENTIAL_REGISTRY.md)), every durable structural decision is recorded with its reasoning rather than just its outcome ([`docs/adr/`](docs/adr/README.md)), and the catalogue's own structure is validated and tested (`npm test` and `npm run validate`) rather than trusted on sight. The result is content you can audit, not just read — you can tell what's been verified, by whom, and as of when, instead of taking a role definition on faith.
 
 ## Prerequisites
 
@@ -76,7 +76,7 @@ $env:PORT = 8080; node server.js
 
 ## Chapters
 
-The 34 domains are grouped into 7 chapters, each led by a Chapter Lead:
+The 34 domains are grouped into 7 chapters. Six have a Chapter Lead. Leadership groups cross-cutting roles and has no separate Chapter Lead.
 
 | # | Chapter | Focus |
 |---|---------|-------|
@@ -98,7 +98,7 @@ See [`docs/CHAPTERS_OVERVIEW.md`](docs/CHAPTERS_OVERVIEW.md) for the full breakd
 | SVP | Slate | Senior VP of Technology — cross-chapter executive oversight |
 | Product Area Lead (PAL) | Dark navy | Cross-domain delivery, people, and budget leadership |
 | Technical Area Lead (TAL) | Blue | Cross-domain technical direction and governance |
-| Chapter Lead | Teal | Leads one of the 7 chapters; owns its domains and Chapter Leads report to TAL/PAL |
+| Chapter Lead | Teal | Leads one of six domain chapters and reports to TAL or PAL |
 | Principal Architect | Gold | Senior IC — org-wide architecture strategy |
 | Lead Architect | Amber | Multi-domain architecture leadership and standards |
 | Architect | Purple | Domain-level technical authority and design |
@@ -146,7 +146,7 @@ roles_master/
 │   ├── check-counts.js                     # Verifies README counts vs filesystem — `npm run check-counts`
 │   ├── verify-vendor.js                    # Checksums vendor/* against manifest.json — `npm run verify-vendor`
 │   └── ...                                 # see package.json for the full script list
-├── test/                                   # node:test suite (374 tests: server, validator, viewer logic, generators, docs)
+├── test/                                   # node:test suite (server, validator, viewer logic, generators, docs)
 ├── vendor/                                 # Vendored third-party assets (marked, DOMPurify, Chart.js, ECharts)
 ├── LICENSES/                                # Full text of the licenses named in LICENSE
 ├── server.js                               # Node.js web server (no dependencies)
@@ -247,7 +247,7 @@ Each role file follows the canonical 14-section structure. See [`docs/role_templ
 npm test
 ```
 
-Runs the Node.js built-in test runner (`node --test`) against every `test/*.test.js` file — 374 tests covering the server (path-traversal protection on `/api/role`, `/api/doc`, and `/vendor/*`, API response shapes), role-metadata parsing (including the BOM-prefixed-file edge case), the content validator, the credential registry, viewer logic, doc-link integrity, and every generator/migration script.
+Runs the Node.js built-in test runner (`node --test`) against every `test/*.test.js` file. The runner reports the current test count. Tests cover the server (path-traversal protection on `/api/role`, `/api/doc`, and `/vendor/*`, API response shapes), role-metadata parsing (including the BOM-prefixed-file edge case), the content validator, the credential registry, viewer logic, doc-link integrity, and every generator/migration script.
 
 ### Browser journey and accessibility tests
 

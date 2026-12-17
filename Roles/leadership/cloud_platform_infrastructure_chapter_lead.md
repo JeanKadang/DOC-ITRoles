@@ -35,10 +35,10 @@ The Cloud, Platform & Infrastructure Chapter Lead is the most senior technical m
 
 ## Key Responsibilities
 
-- Line manage and develop architect-level practitioners across all ten infrastructure chapter domains, including performance management, career development, and chapter hiring
+- Line manage and develop architect-level practitioners across all eleven infrastructure chapter domains, including performance management, career development, and chapter hiring
 - Own and maintain the chapter career development framework for infrastructure architects and senior engineers, running regular 1:1s, development reviews, and talent calibration
 - Lead chapter-level hiring: define role standards, conduct or chair technical interviews, and ensure a consistent bar for all infrastructure practitioner appointments
-- Set and govern the infrastructure technology radar, driving the Adopt/Trial/Hold/Retire categorisation of platforms and tooling across all ten domains
+- Set and govern the infrastructure technology radar, driving the Adopt/Trial/Hold/Retire categorisation of platforms and tooling across all eleven domains
 - Own infrastructure-wide architecture governance — chairing chapter architecture review boards, establishing design standards, and ensuring consistency across cloud and on-premises domains
 - Drive cloud vs. on-premises placement decisions and infrastructure workload strategy in alignment with enterprise architecture, ensuring cost governance through the FinOps domain within the chapter
 - Oversee platform consolidation and rationalisation programmes, managing cross-domain dependencies to reduce duplication and technical debt
@@ -52,7 +52,7 @@ The Cloud, Platform & Infrastructure Chapter Lead is the most senior technical m
 
 | Owns | Advises On |
 |---|---|
-| Infrastructure technology radar and chapter-wide architecture standards across all ten domains | Enterprise-wide architecture policy and cross-chapter technology standards (Enterprise Architect-owned) |
+| Infrastructure technology radar and chapter-wide architecture standards across all eleven domains | Enterprise-wide architecture policy and cross-chapter technology standards (Enterprise Architect-owned) |
 | Cloud vs. on-premises workload placement decisions and platform selection within the chapter scope | Strategic investment priorities, budget allocation, and programme governance (TAL/PAL-owned) |
 | Practitioner career decisions — promotions, development plans, performance management, and hiring bar for the chapter | Compensation bands, HR policy, and organisational structure (PAL and HR-owned) |
 | Chapter roadmap and technical prioritisation within the infrastructure portfolio | Business strategy, enterprise roadmap sequencing, and cross-area investment trade-offs (TAL/PAL-owned) |
