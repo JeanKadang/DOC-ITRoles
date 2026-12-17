@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IT Roles Library</title>
-    <script src="/vendor/marked.min.js"></script>
-    <script src="/vendor/purify.min.js"></script>
-    <script src="/vendor/chart.umd.min.js"></script>
-    <script src="/vendor/echarts.min.js"></script>
-    <script src="/catalogueConfig.js"></script>
-    <script src="/viewer-logic.js"></script>
+    <script src="./vendor/marked.min.js"></script>
+    <script src="./vendor/purify.min.js"></script>
+    <script src="./vendor/chart.umd.min.js"></script>
+    <script src="./vendor/echarts.min.js"></script>
+    <script src="./catalogueConfig.js"></script>
+    <script src="./viewer-logic.js"></script>
+    <!-- Static catalogue adapter -->
     <style>
         :root {
             --bg-primary:      #f0f2f5;
@@ -1576,6 +1577,7 @@
 </div>
 
 <script>
+    const catalogueFetch = window.staticCatalogueFetch || window.fetch.bind(window);
     // ── Shared pure view logic (viewer-logic.js, also under node:test) ──
     const {
         STALE_MONTHS, REFERENCE_DOC_PATTERN, LEVEL_ORDER, LEVEL_SHORT, pushRecent,
@@ -1829,7 +1831,7 @@
     // ── Load roles from API ──────────────────────────────
     async function init() {
         try {
-            const res  = await fetch('/api/roles');
+            const res  = await catalogueFetch('/api/roles');
             allDomains = await res.json();
             loadRecent();
             renderRecent();
@@ -2174,7 +2176,7 @@
 
         let graph;
         try {
-            const res = await fetch(`/api/doc?file=${encodeURIComponent('docs/CROSS_DOMAIN_INTERACTIONS.md')}`);
+            const res = await catalogueFetch(`/api/doc?file=${encodeURIComponent('docs/CROSS_DOMAIN_INTERACTIONS.md')}`);
             graph = parseInteractions(await res.text());
         } catch {
             document.getElementById('graphListFallback').innerHTML =
@@ -2297,7 +2299,7 @@
 
         let md;
         try {
-            const res = await fetch(`/api/doc?file=${encodeURIComponent('docs/SKILLS_PROGRESSION.md')}`);
+            const res = await catalogueFetch(`/api/doc?file=${encodeURIComponent('docs/SKILLS_PROGRESSION.md')}`);
             md = await res.text();
         } catch {
             document.getElementById('careersListFallback').innerHTML =
@@ -2382,7 +2384,7 @@
 
         let md;
         try {
-            const res = await fetch(`/api/doc?file=${encodeURIComponent('docs/TECHNOLOGY_RADAR.md')}`);
+            const res = await catalogueFetch(`/api/doc?file=${encodeURIComponent('docs/TECHNOLOGY_RADAR.md')}`);
             md = await res.text();
         } catch {
             document.getElementById('radarListFallback').innerHTML =
@@ -2741,7 +2743,7 @@
 
         // Load the full chapter narrative from docs/chapters/<key>.md, falling
         // back to the inline one-line description if the file is unavailable.
-        fetch(`/api/doc?file=${encodeURIComponent('docs/chapters/' + key + '.md')}`)
+        catalogueFetch(`/api/doc?file=${encodeURIComponent('docs/chapters/' + key + '.md')}`)
             .then(r => r.ok ? r.text() : Promise.reject(new Error('not found')))
             .then(md => {
                 const body = md.replace(/^#\s+.*\r?\n/, ''); // strip H1 (title already shown in header)
@@ -2794,7 +2796,7 @@
         showContentStatus('🔎 Searching role content…', 'cm-busy');
         let matches;
         try {
-            const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+            const res = await catalogueFetch(`/api/search?q=${encodeURIComponent(q)}`);
             if (!res.ok) throw new Error(res.status);
             ({ matches } = await res.json());
             const visibleRoles = [...document.querySelectorAll('#sidebarNav .chapter-domains .role-item[data-title]')]
@@ -3212,7 +3214,7 @@
             '<div class="loading"><div class="spinner"></div> Loading…</div>';
 
         try {
-            const res      = await fetch(`/api/role?file=${encodeURIComponent(file)}`);
+            const res      = await catalogueFetch(`/api/role?file=${encodeURIComponent(file)}`);
             const markdown = await res.text();
             if (revision !== routeRevision) return;
 
@@ -3274,7 +3276,7 @@
             '<div class="loading"><div class="spinner"></div> Loading…</div>';
 
         try {
-            const res      = await fetch(`/api/role?file=${encodeURIComponent(file)}`);
+            const res      = await catalogueFetch(`/api/role?file=${encodeURIComponent(file)}`);
             const markdown = await res.text();
             if (revision !== routeRevision) return;
 
@@ -3363,7 +3365,7 @@
             // Reference docs live under docs/ (served by /api/doc) or as
             // *_standards.md files under Roles/ (served by /api/role).
             const endpoint = file.startsWith('Roles/') ? '/api/role' : '/api/doc';
-            const res      = await fetch(`${endpoint}?file=${encodeURIComponent(file)}`);
+            const res      = await catalogueFetch(`${endpoint}?file=${encodeURIComponent(file)}`);
             const markdown = await res.text();
             if (revision !== routeRevision) return;
             document.getElementById('docBody').innerHTML = renderMarkdown(markdown);
