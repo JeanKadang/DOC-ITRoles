@@ -8,6 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "build:pages": "node scripts/build-pages.js",
     "start": "node server.js",
     "test": "node scripts/run-node-tests.js",
     "test:browser": "node scripts/run-browser-tests.js",

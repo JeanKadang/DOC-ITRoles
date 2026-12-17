@@ -14,3 +14,6 @@ node_modules/
 # Playwright browser-test output
 playwright-report/
 test-results/
+
+# Generated GitHub Pages snapshot
+/_site/
