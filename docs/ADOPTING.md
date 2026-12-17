@@ -1,8 +1,8 @@
 # Adopting this catalogue for your own organisation
 
 This catalogue describes one specific organisation: 226 roles across 34
-domains and 7 chapters, with a full leadership ladder up to a CEO and a
-7-person Chapter Lead layer. It is licensed for reuse ([`LICENSE`](../LICENSE),
+domains and 7 chapters, with a full leadership ladder up to a CEO and
+six Chapter Lead roles. It is licensed for reuse ([`LICENSE`](../LICENSE),
 [ADR-0007](adr/0007-license-code-and-catalogue-content-separately.md)), but
 "portable" does not mean "the shape every organisation should copy exactly."
 It means the opposite: this is a menu to trim from, not a template to become
@@ -11,7 +11,7 @@ identical to.
 ## The posture: fork and trim, don't become
 
 Nobody adopting this catalogue is actually shaped like it. The org chart
-here — a full C-suite, an SVP of Technology, seven Chapter Leads, a
+here — a full C-suite, an SVP of Technology, six Chapter Leads, a
 Technical/Product Area Lead pair, three architecture rungs above Engineer —
 exists because it's comprehensive enough to be a reference for organisations
 at very different scales, not because every reader needs all of it.

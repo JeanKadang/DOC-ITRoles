@@ -1,6 +1,6 @@
 # Chapters overview
 
-This role library is organised into **seven chapters** — the top-level grouping above domains. Each chapter owns a cluster of related domains and is led by a Chapter Lead who reports to the Technical Area Lead (TAL) or Product Area Lead (PAL).
+This role library is organised into **seven chapters** — the top-level grouping above domains. Six chapters each have a Chapter Lead who reports to the Technical Area Lead (TAL) or Product Area Lead (PAL). The Leadership chapter groups executive and cross-cutting roles, including the six Chapter Leads. It has no separate Chapter Lead.
 
 > **Where the detail lives:** Each chapter's full description (purpose and cross-chapter collaborations) is maintained as a separate file under [`docs/chapters/`](chapters/). Live domain and role counts are shown in the web viewer's chapter panel — click a chapter in the sidebar — so they are always current and are deliberately not duplicated here.
 
