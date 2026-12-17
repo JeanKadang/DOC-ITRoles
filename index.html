@@ -1102,6 +1102,15 @@
 
             /* Wide content must scroll inside itself, never the page. */
             .md-body table, .matrix-table { display: block; overflow-x: auto; }
+
+            /* Career labels can contain full sentences or long job titles. */
+            .career-stepper .cs-group { min-width: 0; max-width: 100%; }
+            .career-stepper .cs-chip,
+            .career-stepper .cs-current {
+                max-width: 100%;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
         }
 
         /* Users who ask for reduced motion get the drawer without the slide. */
