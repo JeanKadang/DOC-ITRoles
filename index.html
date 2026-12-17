@@ -1373,6 +1373,29 @@
         @media print {
             .matrix-view { display: none !important; }
         }
+        .lead-map { background:var(--bg-card); border:1px solid var(--border-color); border-radius:16px; padding:clamp(14px,3vw,30px); margin-bottom:18px; container-type:inline-size }
+        .lead-map label, .lead-map strong { display:block; font-size:.86rem; font-weight:650 }
+        .lead-map select, .lead-map button { font:inherit; border:1px solid var(--border-color); background:var(--bg-input); color:var(--text-primary); border-radius:9px; padding:10px 12px; cursor:pointer }
+        .lead-map select { max-width:100%; margin:6px 0; width:100% }
+        .lead-chapter { color:var(--text-secondary); font-size:.86rem; margin-bottom:16px }
+        .lead-controls { display:flex; flex-wrap:wrap; gap:6px }
+        .lead-controls button { font-size:.88rem; font-weight:600 }
+        .lead-controls button[aria-pressed=true] { background:#125690; color:white }
+        .lead-map :focus-visible { outline:3px solid var(--accent-blue); outline-offset:3px }
+        .lead-map h2 { font-size:clamp(1.05rem,3cqw,1.42rem); margin:22px 0 16px; line-height:1.35 }
+        .lead-flow { display:grid; grid-template-columns:1fr 32px 1fr 32px 1fr; align-items:stretch }
+        .lead-node { display:flex; flex-direction:column; justify-content:center; padding:16px; border-radius:12px; background:var(--bg-input); gap:8px; overflow-wrap:anywhere; font-size:.93rem; line-height:1.4 }
+        .lead-node strong { text-transform:uppercase; font-size:.71rem; letter-spacing:.09em }
+        .lead-node a { color:var(--accent-blue); font-weight:600; text-underline-offset:3px }
+        .lead-node.owner { background:#123853; color:white }
+        .lead-node.owner a { color:#b5f7ea; font-size:1.1rem }
+        .lead-arrow { display:grid; place-items:center; color:var(--text-secondary); font-size:1.25rem }
+        .lead-note { color:var(--text-secondary); font-size:.87rem; line-height:1.5; margin-top:16px }
+        @container (max-width:680px) {
+            .lead-flow { grid-template-columns:1fr }
+            .lead-arrow { transform:rotate(90deg); justify-self:center; height:26px }
+            .lead-node { padding:12px }
+        }
     </style>
 </head>
 <body>
@@ -1506,6 +1529,7 @@
                        security-governance line (the Security &amp; Identity chapter); the SVP of
                        Technology carries the rest. Click a node to expand or collapse it,
                        click a role to open it; drag to pan, scroll to zoom.</p>
+                    <a style="color:var(--accent-blue)" href="#/doc/matrix-leadership">Explore decision rights in Matrix Leadership →</a>
                 </div>
             </div>
             <div id="orgChartCanvas" class="org-canvas" role="img"
@@ -1702,6 +1726,7 @@
     ];
 
     const RESOURCES = [
+        { routeId: 'matrix-leadership', group: 'reference', file: 'docs/adr/0009-matrix-leadership.md', icon: '◇', title: 'Matrix Leadership' },
         { routeId: 'chapters-overview', group: 'reference', file: 'docs/CHAPTERS_OVERVIEW.md', icon: '🗂️', title: 'Chapters Overview' },
         { routeId: 'skills-progression', group: 'reference', file: 'docs/SKILLS_PROGRESSION.md', icon: '📈', title: 'Career Paths & Skills Progression' },
         { routeId: 'domain-interactions', group: 'reference', file: 'docs/CROSS_DOMAIN_INTERACTIONS.md', icon: '🔀', title: 'Domain Interactions' },
@@ -1727,6 +1752,66 @@
         if (!domain) return null;
         const role = domain.roles.find(item => item.name.toLowerCase() === route.role);
         return role ? { ...role, domainLabel: domain.label } : null;
+    }
+
+    // The ADR's decision table is the single source for the interactive view.
+    function showLeadershipMap(body) {
+        const rows = [...body.querySelectorAll('table tbody tr')].map(row =>
+            [...row.cells].map(cell => cell.textContent.trim()));
+        if (!rows.length || rows.some(row => row.length !== 5)) return;
+        const leads = allDomains.leadership?.roles || [];
+        const profiles = Object.entries(allDomains).flatMap(([domain, group]) => {
+            const chapter = Object.values(CHAPTERS).find(c => c.domains.includes(domain));
+            return group.roles.filter(r => r.level === 'Product Owner').map(role => ({
+                role, chapter, lead: leads.find(r => r.file === chapter?.leadFile),
+            }));
+        }).sort((a,b) => a.role.title.localeCompare(b.role.title));
+        if (!profiles.length) return;
+        const section = document.createElement('section');
+        section.className = 'lead-map';
+        section.setAttribute('aria-label', 'Decision explorer');
+        section.innerHTML = `
+            <label for="leadProfile">Product Owner profile</label>
+            <select id="leadProfile" aria-describedby="leadChapter"></select>
+            <div class="lead-chapter" id="leadChapter"></div>
+            <div class="lead-controls" role="group" aria-label="Decision"></div>
+            <div aria-live="polite" aria-atomic="true" class="lead-result"></div>
+            <p class="lead-note">Reference model · ADR-0009. Profile links open the catalogue. Local reporting lines may differ.</p>`;
+        const select = section.querySelector('select');
+        const controls = section.querySelector('.lead-controls');
+        profiles.forEach(({role}, index) => select.add(new Option(role.title, index)));
+        let active = 0;
+        function draw() {
+            const { role, lead, chapter } = profiles[select.selectedIndex];
+            section.querySelector('.lead-chapter').textContent = 'Chapter: ' + (chapter?.label || 'Unassigned');
+            const roles = { PO: role, CL: lead, PAL: resolveRoleId('product-area-lead'), TAL: resolveRoleId('technical-area-lead') };
+            function link(key) {
+                const target = roles[key];
+                const href = target && formatViewerRoute(roleRouteFromFile(target.file));
+                return href ? `<a href="${escapeHtml(href)}">${escapeHtml(target.title)}</a>` : 'Unassigned';
+            }
+            const [, owner, consult, example, escalation] = rows[active];
+            [...controls.children].forEach((el,i) => el.setAttribute('aria-pressed', String(i === active)));
+            section.querySelector('.lead-result').innerHTML = `
+                <h2>${escapeHtml(example)}</h2>
+                <div class="lead-flow">
+                    <div class="lead-node"><strong>Consult</strong>${consult.split(/,\s*/).map(link).join('')}</div>
+                    <span class="lead-arrow" aria-hidden="true">→</span>
+                    <div class="lead-node owner"><strong>Decides</strong>${link(owner)}</div>
+                    <span class="lead-arrow" aria-hidden="true">→</span>
+                    <div class="lead-node"><strong>If outside scope</strong>${escapeHtml(escalation)}</div>
+                </div>`;
+        }
+        rows.forEach(([label], i) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.onclick = () => { active = i; draw(); };
+            controls.append(button);
+        });
+        select.onchange = draw;
+        draw();
+        body.before(section);
     }
 
     function resourceForRoute(id) {
@@ -3354,6 +3439,7 @@
         renderSidebar(allDomains, document.getElementById('searchInput').value);
 
         const docView = document.getElementById('docView');
+        docView.querySelector('.lead-map')?.remove();
         docView.style.display = 'block';
 
         document.getElementById('docHeader').innerHTML = `
@@ -3378,6 +3464,7 @@
             const markdown = await res.text();
             if (revision !== routeRevision) return;
             document.getElementById('docBody').innerHTML = renderMarkdown(markdown);
+            if (file === resourceForRoute('matrix-leadership')?.file) showLeadershipMap(document.getElementById('docBody'));
             document.getElementById('mainArea').scrollTop = 0;
         } catch {
             if (revision === routeRevision) {

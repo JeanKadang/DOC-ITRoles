@@ -34,6 +34,8 @@ test('static project site serves search, comparison and docs without the API', a
     await expect(page.locator('#roleHeader2')).toContainText('Kubernetes Engineer');
     await page.goto(base + '#/doc/skills-progression');
     await expect(page.locator('#docBody').getByRole('heading', { name: 'Standard role levels' })).toBeVisible();
+    await page.goto(base + '#/doc/matrix-leadership');
+    await expect(page.locator('#leadProfile option')).toHaveCount(42);
     expect(unexpected).toEqual([]);
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
