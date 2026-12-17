@@ -342,3 +342,28 @@ See [`LICENSE`](LICENSE) for the authoritative scope and third-party exceptions.
 
 - **Near-single-file UI.** Markup, styles, and view wiring live together in `index.html` (~3,000 lines) with no build step or bundler, so the app stays portable. The one deliberate exception is `viewer-logic.js`, which holds the pure functions (level ordering, stale-role computation, career-path parsing) so the `node:test` suite can import and test them directly — logic that was previously untestable and shipped two silent bugs. Keep new *pure* logic there and new *DOM* work in `index.html`.
 - **Zero runtime dependencies.** `server.js` uses only Node.js built-ins; the third-party browser libraries (`marked`, `DOMPurify`, Chart.js, ECharts) are vendored under `vendor/` rather than pulled from a CDN, so the app works fully offline.
+
+## Read-only GitHub Pages catalogue
+
+Run `npm run build:pages` with Node.js 18 or later. This replaces the generated
+`_site/` directory. Serve that directory over HTTP for preview. Opening the HTML
+directly from disk will prevent the browser from loading JSON. For live edits
+continue to use `node server.js`.
+
+The export includes role and reference content, chapter narratives, viewer
+resources and local dependencies. The browser loads the catalogue first, then
+the full Markdown snapshot on first search or document access. Search runs
+locally using the same matching and ranking functions as the Node API.
+The project path is preserved when a role link is copied or reloaded.
+
+For repositories restricting Actions, allow the exact commit SHAs of
+`actions/upload-pages-artifact` and `actions/deploy-pages` pinned in
+`.github/workflows/ci.yml`. Review new SHAs before updating the allowlist.
+
+Before merging the deployment workflow, select **Settings → Pages → Build and
+deployment → Source → GitHub Actions**. Check any environment approval rules
+for `github-pages`. Pull requests build and test without deploying. On a push
+to `main`, CI publishes the snapshot after all required jobs succeed. The
+deployment job links to the live site. Verify a role deep link, a content search
+and a comparison there. Revert the change through a pull request to rebuild
+from an earlier catalogue revision.
