@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Explore who decides, advises and handles escalations for five decisions across Product Owner profiles in Matrix Leadership (ADR-0009).
+
 ## [1.19.0] - 2026-08-19
 
 The catalogue's licensing terms, credential-audit boundary, and
