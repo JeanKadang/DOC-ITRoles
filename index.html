@@ -1373,7 +1373,7 @@
             aria-expanded="false" aria-controls="sidebar"
             aria-label="Show role navigation">☰</button>
     <div class="header-brand">
-        <h1><a href="#/" id="homeLink" onclick="goHome(); return false;" aria-label="Home — return to the welcome screen">🗂️ IT Roles Library</a></h1>
+        <h1><a href="#/" id="homeLink" onclick="goHome(); return false;" aria-label="IT Roles Library — Home">🗂️ IT Roles Library</a></h1>
         <div class="subtitle">Infrastructure &amp; Platform Engineering role definitions</div>
     </div>
     <div class="header-stats" id="headerStats"></div>
@@ -1384,9 +1384,9 @@
         <span id="copyLinkStatus" class="sr-only" role="status" aria-live="polite"></span>
         <button class="btn-ghost" id="staleBtn" onclick="toggleStalePanel()" aria-pressed="false" aria-label="Show roles overdue for review" style="display:none"></button>
         <button class="btn-ghost" id="matrixBtn" onclick="toggleMatrix()" aria-pressed="false" aria-label="Toggle role matrix view">📊 Matrix</button>
-        <button class="btn-ghost" id="orgBtn" onclick="toggleOrg()" aria-pressed="false" aria-label="Toggle organisation chart view">🌳 Org</button>
+        <button class="btn-ghost" id="orgBtn" onclick="toggleOrg()" aria-pressed="false" aria-label="Org — toggle organisation chart view">🌳 Org</button>
         <button class="btn-ghost" id="graphBtn" onclick="toggleGraph()" aria-pressed="false" aria-label="Toggle domain relationship graph">🔗 Graph</button>
-        <button class="btn-ghost" id="careersBtn" onclick="toggleCareers()" aria-pressed="false" aria-label="Toggle career path flow view">📈 Careers</button>
+        <button class="btn-ghost" id="careersBtn" onclick="toggleCareers()" aria-pressed="false" aria-label="Careers — toggle career path flow view">📈 Careers</button>
         <button class="btn-ghost" id="radarBtn" onclick="toggleRadar()" aria-pressed="false" aria-label="Toggle technology radar view">📡 Radar</button>
         <button class="btn-ghost" id="themeBtn" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle dark mode">🌙 Dark</button>
     </div>
@@ -1888,7 +1888,7 @@
             return `
             <div class="stat-card${interactive ? ' stat-card-action' : ''}" style="animation-delay:${i * 0.06}s"
                  ${interactive ? `role="button" tabindex="0" data-levels="${escapeHtml(levels.join('|'))}"
-                    title="Show only ${escapeHtml(lbl)}" aria-label="Filter roles to ${escapeHtml(lbl)}"` : ''}>
+                    title="Show only ${escapeHtml(lbl)}" aria-label="${val} ${escapeHtml(lbl)} — filter roles"` : ''}>
                 <div class="val ${cls}">${val}</div>
                 <div class="lbl">${lbl}</div>
             </div>`;
@@ -3120,7 +3120,7 @@
         const actions = isCompare
             ? `<button class="btn-action btn-danger" onclick="closeComparison()" aria-label="Close comparison">✕ Close</button>`
             : `<button class="btn-action" onclick="printRole()" aria-label="Print this role">🖨️ Print</button>
-               <button class="btn-action" onclick="exportRoleMarkdown()" aria-label="Download this role as Markdown">⬇️ Export</button>
+               <button class="btn-action" onclick="exportRoleMarkdown()" aria-label="Export role as Markdown">⬇️ Export</button>
                <button class="btn-action" id="compareBtn" onclick="startCompare()" aria-label="Compare with another role">⚖️ Compare</button>`;
         const compareLabel = isCompare ? `<div class="compare-label">Comparing with</div>` : '';
         const reviewedTag  = lastReviewed ? `<span class="meta-tag">🗓️ Reviewed ${escapeHtml(lastReviewed)}</span>` : '';
@@ -3500,7 +3500,7 @@
         const isDark = root.getAttribute('data-theme') === 'dark';
         root.setAttribute('data-theme', isDark ? 'light' : 'dark');
         const btn = document.getElementById('themeBtn');
-        btn.textContent = isDark ? '🌙 Dark' : '☀️ Light';
+        btn.textContent = isDark ? '🌙 Dark' : '✓ Dark';
         btn.setAttribute('aria-pressed', String(!isDark));
         // Charts read their colors from CSS variables at render time, so a
         // theme flip means a re-render against the new surface.
