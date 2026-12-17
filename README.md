@@ -356,6 +356,10 @@ the full Markdown snapshot on first search or document access. Search runs
 locally using the same matching and ranking functions as the Node API.
 The project path is preserved when a role link is copied or reloaded.
 
+For repositories restricting Actions, allow the exact commit SHAs of
+`actions/upload-pages-artifact` and `actions/deploy-pages` pinned in
+`.github/workflows/ci.yml`. Review new SHAs before updating the allowlist.
+
 Before merging the deployment workflow, select **Settings → Pages → Build and
 deployment → Source → GitHub Actions**. Check any environment approval rules
 for `github-pages`. Pull requests build and test without deploying. On a push
